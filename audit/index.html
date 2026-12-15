@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Question audit | Opinion Map</title>
+    <meta name="description" content="A check of every survey question on the site: wording, which answer is coded liberal or conservative, and whether the data agrees.">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="d-flex flex-column h-100">
+    <header>
+        <a class="visually-hidden-focusable fw-bold" href="#main">Skip to main content</a>
+        <nav class="navbar navbar-expand-lg" aria-label="Main">
+            <div class="container">
+                <a class="navbar-brand" href="../">
+                    <span class="tv-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="tv-brand-text"><span class="tv-brand-name">Opinion Map</span><span class="tv-brand-edition">Unofficial redesign<span class="tv-edition-source"> · TrueViews data</span></span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item pe-2"><button class="nav-link btn btn-secondary" type="button" data-bs-toggle="modal" data-bs-target="#select-a-state-modal">Select a State</button></li>
+                        <li class="nav-item pe-2"><a class="nav-link" href="../neutrality/">Neutrality Policy</a></li>
+                        <li class="nav-item pe-2"><a class="nav-link" href="../methodology/">Methodology</a></li>
+                        <li class="nav-item pe-2"><a class="nav-link" href="../about/">About</a></li>
+                        <li class="nav-item pe-0"><a class="nav-link" href="https://trueviews.org/" rel="noopener">Original site <svg class="tv-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1H7"/></svg></a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="tv-unofficial mb-5" role="note">
+            <div class="container">An independent, unofficial redesign of <a href="https://trueviews.org/">TrueViews</a>, using the opinion estimates TrueViews publishes. It is not run, reviewed or endorsed by the TrueViews team. <a href="../about/#this-version">About this redesign</a></div>
+        </div>
+    </header>
+
+    <main id="main" class="flex-shrink-0">
+        <section class="container mb-5"><div class="tv-prose">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Question audit</li>
+                </ol>
+            </nav>
+            <h1>Question audit</h1>
+            <p>The direction of every map on this site depends on two things being right for each question: which answer is treated as the <em>liberal</em> one, and whether the published numbers measure the answer that the question text describes. An outside reviewer found one mistake of each kind and recommended checking all the questions. This page reports that check.</p>
+
+            <h2>What was checked</h2>
+            <ol>
+                <li><strong>Wording and coding, against the source.</strong> Each question was traced to the survey it came from (the Cooperative Election Study or the UCLA/Nationscape survey). The text shown here was compared with the survey's own wording, and the question of which answer is the liberal position was settled from the item as worded. Anything flagged was then re-examined independently, twice, by reviewers asked to prove the flag wrong.</li>
+                <li><strong>The data, against the coding.</strong> A left–right index was built from all the questions together (their first principal component across counties, oriented so that reliably Democratic states score high). For every question and period, support should rise with that index if supporting is the liberal answer and fall if it is the conservative one. The figure reported below is that correlation, <em>r</em>, across the 3,141 counties that have estimates: positive means more support in more liberal places. This test catches numbers that are stored the wrong way round; it cannot judge a question that barely divides left from right.</li>
+            </ol>
+            <p>The data test is repeatable: <code>npm run audit</code> re-runs it against the live data. It fails if any question's coding disagrees with its numbers, if a question has no data, or if a coding the data cannot test (marked "settled" below) is changed.</p>
+
+            <h2>What was corrected</h2>
+            <p class="small">Figures quoted below are from the data as published in March 2026 and were checked in December 2026. The data test on this page was last run on 2026-12-15.</p>
+            <div class="tv-note">
+                <h3 class="mt-0">Union dues: agreeing was coded as the liberal answer</h3>
+                <p><strong>Question:</strong> Do you agree or disagree with allowing people to work in unionized workplaces without paying union dues?</p>
+                <p><strong>Problem:</strong> The original site coded agreeing as the liberal position. The item describes what is usually called a right-to-work law (the survey's own variable is named right_to_work). Agreeing with it is the conservative position: the Republican platform supports such laws and the Democratic platform pledges to repeal them.</p>
+                <p><strong>Correction:</strong> Agreeing is now coded as the conservative answer, so the colours on this map run the other way. The numbers are unchanged; they were, and are, the share agreeing.</p>
+                <p class="mb-0"><strong>Evidence:</strong> Survey wording and variable name in the Nationscape codebooks; party platforms. The data cannot settle this one: across counties support for the item barely tracks left and right at all (r = +0.01), because the public does not sort on this wording (in the survey about 41% agreed, 28% disagreed and 31% were not sure, with Democrats and Republicans close together). The coding therefore rests on the substance of the policy.</p>
+                <p class="mb-0 mt-2 small">Sources: <a href="https://www.voterstudygroup.org/data/nationscape">Nationscape data, codebooks and toplines (Democracy Fund Voter Study Group)</a>; <a href="https://www.presidency.ucsb.edu/documents/2016-republican-party-platform">2016 Republican Party platform</a>; <a href="https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform">2020 Democratic Party platform</a></p>
+            </div>
+            <div class="tv-note">
+                <h3 class="mt-0">Late-term abortion: the published numbers are for the opposite answer</h3>
+                <p><strong>Question:</strong> Do you agree or disagree with permitting late-term abortion?</p>
+                <p><strong>Problem:</strong> The question text and its coding (agreeing is the liberal answer) are right, but the numbers published under it are the share who disagree. They are highest in the most conservative places (Arkansas 81, Wyoming 80) and lowest in the most liberal (District of Columbia 50, Massachusetts 61); in Wisconsin, Dane County (Madison) is the lowest of 72 counties at 59.</p>
+                <p><strong>Correction:</strong> The site shows 100 minus the published value everywhere this item appears: map, dots, tooltips, table, sorting and trend charts. After the correction: about 29% agree nationally, 26% in Wisconsin, 41% in Dane County, 50% in the District of Columbia, 19% in Arkansas. Margins of error are unchanged.</p>
+                <p class="mb-0"><strong>Evidence:</strong> Across counties the published number falls as places become more liberal (r = -0.93; every other abortion item runs the expected way). The survey's own toplines settle it: in the Nationscape weekly reports roughly 22% agree, 54% disagree and 24% are not sure, which is about 30% agree and 70% disagree among those with an opinion, and the published national figure is 71. Taking 100 minus the value is exact because the estimates leave out 'not sure' answers, so the two shares sum to 100.</p>
+                <p class="mb-0 mt-2 small">Sources: <a href="https://www.voterstudygroup.org/data/nationscape">Nationscape data, codebooks and weekly topline reports (Democracy Fund Voter Study Group)</a></p>
+            </div>
+            <div class="tv-note">
+                <h3 class="mt-0">Public option: the question text described a different policy</h3>
+                <p><strong>Question:</strong> Do you agree or disagree with the policy of providing the option to purchase government-run insurance to all Americans?</p>
+                <p><strong>Problem:</strong> The original site showed this item with the words 'providing government-run health insurance to all Americans', the same wording it shows for a different item (universal government-run insurance). The two entries read alike but had different numbers (about 78% and 66%).</p>
+                <p><strong>Correction:</strong> The text now gives the item that was asked: providing the option to purchase government-run insurance. The numbers and the coding are unchanged.</p>
+                <p class="mb-0"><strong>Evidence:</strong> The survey has two separate items. For the public-option item the toplines are about 61% agree, 18% disagree, 21% not sure, or 77% of those with an opinion, matching the published 77.5%. For universal government-run insurance they are about 51 / 29 / 20, or 64%, matching the 65.8% published under the other entry.</p>
+                <p class="mb-0 mt-2 small">Sources: <a href="https://www.voterstudygroup.org/data/nationscape">Nationscape data, codebooks and weekly topline reports (Democracy Fund Voter Study Group)</a></p>
+            </div>
+            <div class="tv-note">
+                <h3 class="mt-0">Minimum wage: two different questions under one heading</h3>
+                <p><strong>Question:</strong> Do you agree or disagree with raising the minimum wage to $15 per hour?</p>
+                <p><strong>Problem:</strong> The original site asked about 'increasing the federal minimum wage to $15 per hour' and showed the 2021–2024 numbers by default. The survey questions behind the 2017–2020 numbers (Nationscape, and the Cooperative Election Study of 2019 and 2020) ask about raising 'the minimum wage' and do not say 'federal'. The surveys of 2021 to 2024 contain no such question; their only minimum-wage item is about a $15 minimum wage for federal contractors, a much narrower policy.</p>
+                <p><strong>Correction:</strong> The general question now shows 2017–2020 only, with the survey's wording. The 2021–2024 numbers appear as a separate entry under the federal-contractor wording, with a note that this attribution has not been confirmed by the research team. The numbers and the coding are unchanged.</p>
+                <p class="mb-0"><strong>Evidence:</strong> No general minimum-wage item exists in the 2021–2024 questionnaires; the contractor item is the only candidate, and its level fits (about 72% support in the 2022 survey against a published 70%). The research team has not published which survey items feed which estimate, so this is an inference, though two independent checks reached it with high confidence.</p>
+                <p class="mb-0 mt-2 small">Sources: <a href="https://www.voterstudygroup.org/data/nationscape">Nationscape data, codebooks and weekly topline reports (Democracy Fund Voter Study Group)</a>; <a href="https://dataverse.harvard.edu/dataverse/cces">Cooperative Election Study questionnaires, guides and data (Harvard Dataverse)</a></p>
+            </div>
+            <div class="tv-note">
+                <h3 class="mt-0">Same-sex marriage: the newest numbers come from a different question</h3>
+                <p><strong>Question:</strong> Do you favor or oppose allowing gays and lesbians to marry legally?</p>
+                <p><strong>Problem:</strong> The text is exactly the question asked from 2012 to 2016 and is right for the first two periods. That question was not asked again. The 2021–2024 numbers, which the original site showed by default under the same text, can only come from a 2023–2024 question about requiring all federal agencies to recognize same-sex and interracial marriages (the Respect for Marriage Act).</p>
+                <p><strong>Correction:</strong> The original question now shows 2009–2012 and 2013–2016 only. The 2021–2024 numbers appear as a separate entry under the later wording, with a note that the research team has not confirmed the attribution. The numbers and the coding are unchanged, and no trend line joins the two.</p>
+                <p class="mb-0"><strong>Evidence:</strong> The questionnaires for 2017 to 2022 contain no same-sex-marriage item. The published 2021–2024 state estimates track the raw state results of the 2023–2024 recognition question almost exactly (correlation 0.98), as closely as the 2009–2012 estimates track the 2012 question they are known to come from. Support is the liberal position on both questions, so colours are unaffected.</p>
+                <p class="mb-0 mt-2 small">Sources: <a href="https://dataverse.harvard.edu/dataverse/cces">Cooperative Election Study questionnaires, guides and data (Harvard Dataverse)</a></p>
+            </div>
+            <div class="tv-note">
+                <h3 class="mt-0">Dreamers: the question was cut short</h3>
+                <p><strong>Question:</strong> Do you support or oppose providing permanent resident status to children of immigrants who were brought to the United States by their parents (also known as Dreamers), with a pathway to citizenship if they meet the citizenship requirements and commit no crimes?</p>
+                <p><strong>Problem:</strong> The original site showed only the first sentence of a two-sentence survey question. Respondents were also told the proposal would provide a pathway to citizenship for those who meet the citizenship requirements and commit no crimes.</p>
+                <p><strong>Correction:</strong> The second half is restored. The numbers and the coding are unchanged.</p>
+                <p class="mb-0"><strong>Evidence:</strong> The two-sentence wording appears in every year the Cooperative Election Study asked the question (2019, 2020, 2021, 2023, 2024).</p>
+                <p class="mb-0 mt-2 small">Sources: <a href="https://dataverse.harvard.edu/dataverse/cces">Cooperative Election Study questionnaires, guides and data (Harvard Dataverse)</a></p>
+            </div>
+            <h2>Worth knowing</h2>
+            <p>These did not call for a change to the numbers or the colours, but they bear on how some questions should be read.</p>
+            <ul>
+                <li><strong>The percentages leave out 'not sure' answers.</strong> For every question checked against survey toplines, the published national figure matches the share supporting among people who gave an opinion, not among all respondents. On some items a fifth to a third of respondents were not sure (about 31% on the union-dues question and 24% on late-term abortion), so 'most agree' means most of those with a view.</li>
+                <li><strong>Margins of error are now labelled for what they are.</strong> The map tiles carry each estimate's standard error, while the tables carry about twice that (a 95% margin, with lower and upper bounds). The original site printed both after a ± sign, so a tooltip could say ± 2% where the table said ± 4% for the same number. This site shows the published 95% margin on the state pages, and on the national map an approximate one worked out from the standard error, marked &quot;about&quot;; the two can differ by a point.</li>
+                <li><strong>Raising taxes on families over $250,000 shows little left–right pattern, and that is real.</strong> The text, threshold and coding were confirmed against the survey. Agreement falls steeply with income (about 65% under $50,000, 46% over $100,000), and affluent places lean liberal, so the two effects cancel on a map. The $600,000 version of the question does not show this.</li>
+                <li><strong>School vouchers divide people less by ideology than by other things.</strong> Republicans agree more than Democrats, which supports the conservative coding, but Black and Hispanic respondents and lower-income respondents also agree more, so the map does not follow the usual pattern.</li>
+                <li><strong>A job guarantee is supported across much of both parties.</strong> Agreeing is the liberal position (Democrats agree more), but support depends on income, race and age more than on ideology, so the pattern on the map is weak.</li>
+                <li><strong>The two Dreamers periods are not strictly comparable.</strong> The 2017–2020 numbers appear to draw as well on a differently worded Nationscape question (a path to citizenship for people brought here as children), so the published fall from 80% to 72% probably overstates the change; the Cooperative Election Study alone moves from about 74% to 71%. This is inferred from how the numbers fit and has not been confirmed by the research team.</li>
+                <li><strong>The newest same-sex marriage numbers are not a continuation of the earlier ones.</strong> They measure support for requiring federal agencies to recognize same-sex and interracial marriages, which fewer people support than legal same-sex marriage itself, so they should not be read as a trend from 2013–2016.</li>
+                <li><strong>The 2021–2024 minimum-wage numbers are about federal contractors.</strong> They should not be compared with the 2017–2020 numbers for the general $15 minimum wage.</li>
+                <li><strong>The 2021–2024 period seems to include the 2024 survey.</strong> Several questions that were first asked in the 2024 Cooperative Election Study have estimates, although the methodology lists surveys through 2023.</li>
+                <li><strong>Dollar amounts.</strong> The two tax questions now write their thresholds as $250,000 and $600,000, as the survey does, instead of '250,000 dollars'.</li>
+            </ul>
+            <h2>Every question</h2>
+            <p>"Support is" gives the side that supporting, agreeing or favouring is on. "<em>r</em>" is the data test for the most recent period, across counties; "share" is the national share supporting.</p>
+            <div class="table-responsive">
+            <table class="table table-sm tv-audit-table">
+                <thead><tr><th scope="col">Question</th><th scope="col">Support is</th><th scope="col" class="text-end"><em>r</em></th><th scope="col" class="text-end">Share</th><th scope="col">Data test</th><th scope="col">Source and notes</th></tr></thead>
+                <tbody>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Police and Criminal Justice</th></tr>
+                    <tr id="q-cces2016_mandatoryminsentences">
+                        <td>Do you support or oppose eliminating mandatory minimum sentences for non-violent drug offenders?<br><code class="small">cces2016_mandatoryminsentences</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.90</td>
+                        <td class="text-end">66%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2016_bodycameras">
+                        <td>Do you support or oppose requiring police officers to wear body cameras that record all of their activities while on duty?<br><code class="small">cces2016_bodycameras</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.51</td>
+                        <td class="text-end">91%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2016_increasepolice">
+                        <td>Do you support or oppose increasing the number of police on the street by 10 percent, even if it means fewer funds for other public services?<br><code class="small">cces2016_increasepolice</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.80</td>
+                        <td class="text-end">57%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2020_chokeholds">
+                        <td>Do you support or oppose banning the use of chokeholds by police?<br><code class="small">cces2020_chokeholds</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.90</td>
+                        <td class="text-end">71%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2020_nationalregistrypolice">
+                        <td>Do you support or oppose creating a national registry of police who have been investigated for or disciplined for misconduct?<br><code class="small">cces2020_nationalregistrypolice</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.81</td>
+                        <td class="text-end">79%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-cces2020_suepolice">
+                        <td>Do you support or oppose allowing individuals or their families to sue a police officer for damages if the officer is found to have recklessly disregarded the individual’s rights?<br><code class="small">cces2020_suepolice</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.74</td>
+                        <td class="text-end">78%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Drugs</th></tr>
+                    <tr id="q-issue_legmarijuana">
+                        <td>Do you agree or disagree with the policy of legalizing marijuana?<br><code class="small">issue_legmarijuana</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.49</td>
+                        <td class="text-end">70%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Education</th></tr>
+                    <tr id="q-naes2004_schoolvouchers">
+                        <td>Do you agree or disagree with providing tax-funded vouchers to be used for private or religious schools?<br><code class="small">naes2004_schoolvouchers</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.16</td>
+                        <td class="text-end">46%</td>
+                        <td>No left–right pattern to test; coding settled from the survey and party positions</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020<br><span class="tv-audit-flag">Note:</span> weak left–right pattern is real</td>
+                    </tr>
+                    <tr id="q-ten_commandments">
+                        <td>Do you agree or disagree with allowing the display of the Ten Commandments in public schools and courthouses?<br><code class="small">ten_commandments</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.83</td>
+                        <td class="text-end">64%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-college_debt">
+                        <td>Do you agree or disagree with the policy of ensuring that all students can graduate from state colleges debt free?<br><code class="small">college_debt</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.45</td>
+                        <td class="text-end">72%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Energy and Environment</th></tr>
+                    <tr id="q-cces2014_regulateco2">
+                        <td>Do you support or oppose giving the Environmental Protection Agency power to regulate carbon dioxide emissions?<br><code class="small">cces2014_regulateco2</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.94</td>
+                        <td class="text-end">64%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2014_staterps">
+                        <td>Do you support or oppose requiring that each state use a minimum amount of renewable fuels (wind, solar, and hydroelectric) in the generation of electricity even if electricity prices increase a little?<br><code class="small">cces2014_staterps</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.96</td>
+                        <td class="text-end">63%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cap_carbon">
+                        <td>Do you agree or disagree with the policy of capping carbon emissions to combat climate change?<br><code class="small">cap_carbon</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.85</td>
+                        <td class="text-end">78%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-cces2014_raisefuelefficiency">
+                        <td>Do you support or oppose raising the average fuel efficiency for all cars and trucks in the US from 40 miles per gallon to 54.5 miles per gallon by 2025?<br><code class="small">cces2014_raisefuelefficiency</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.92</td>
+                        <td class="text-end">66%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2014_caaenforcement">
+                        <td>Do you support or oppose raising the Environmental Protection Agency enforcement of the Clean Air Act and Clean Water Act even if it costs U.S. jobs?<br><code class="small">cces2014_caaenforcement</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.97</td>
+                        <td class="text-end">58%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2022_boostfossilfuels">
+                        <td>Do you support or oppose increasing fossil fuel production in the U.S.?<br><code class="small">cces2022_boostfossilfuels</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.96</td>
+                        <td class="text-end">60%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2023_haltnewgas">
+                        <td>Do you support or oppose halting new oil and gas leases on federal lands?<br><code class="small">cces2023_haltnewgas</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.98</td>
+                        <td class="text-end">46%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2024_gasstoves">
+                        <td>Do you support or oppose preventing the government from banning gas stoves?<br><code class="small">cces2024_gasstoves</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.95</td>
+                        <td class="text-end">67%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Gun Control</th></tr>
+                    <tr id="q-naes2004_assaultweapons">
+                        <td>Do you support or oppose banning assault rifles?<br><code class="small">naes2004_assaultweapons</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.93</td>
+                        <td class="text-end">61%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2013_concealedpermit">
+                        <td>Do you support or oppose making it easier for people to obtain a concealed-carry permit?<br><code class="small">cces2013_concealedpermit</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.89</td>
+                        <td class="text-end">40%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2013_gunsbackgroundchecks">
+                        <td>Do you support or oppose requiring criminal background checks on all gun sales?<br><code class="small">cces2013_gunsbackgroundchecks</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.74</td>
+                        <td class="text-end">89%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-ban_guns">
+                        <td>Do you agree or disagree that we should ban all guns?<br><code class="small">ban_guns</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.79</td>
+                        <td class="text-end">22%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Health Care</th></tr>
+                    <tr id="q-cces2012_repeal.aca">
+                        <td>Would you support or oppose repealing the entire Affordable Care Act?<br><code class="small">cces2012_repeal.aca</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.93</td>
+                        <td class="text-end">43%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2009–2012, 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2018_medicare_for_all">
+                        <td>Would you support or oppose expanding Medicare to a single comprehensive public health care coverage program that would cover all Americans?<br><code class="small">cces2018_medicare_for_all</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.80</td>
+                        <td class="text-end">67%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-naes2004_universalhealthcare">
+                        <td>Do you support or oppose the policy of providing government-run health insurance to all Americans?<br><code class="small">naes2004_universalhealthcare</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.72</td>
+                        <td class="text-end">66%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-health_public_option">
+                        <td>Do you agree or disagree with the policy of providing the option to purchase government-run insurance to all Americans?<br><code class="small">health_public_option</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.88</td>
+                        <td class="text-end">78%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020<br><span class="tv-audit-flag">Corrected:</span> text corrected to the public-option wording</td>
+                    </tr>
+                    <tr id="q-health_subsidies">
+                        <td>Do you agree or disagree that we should subsidize health insurance for lower income people not receiving Medicare or Medicaid?<br><code class="small">health_subsidies</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.65</td>
+                        <td class="text-end">81%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-cces2021_medicaid.jobreq">
+                        <td>Do you support or oppose requiring able-bodied adults under 64 years of age who do not have dependents to have a job in order to receive Medicaid?<br><code class="small">cces2021_medicaid.jobreq</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.77</td>
+                        <td class="text-end">53%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2023_expandmedicaid">
+                        <td>Do you support or oppose expanding Medicaid to cover individuals making less than $25,000 and families making less than $40,000 a year?<br><code class="small">cces2023_expandmedicaid</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.83</td>
+                        <td class="text-end">79%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Immigration</th></tr>
+                    <tr id="q-cces2020_imm.pathwaycitizen">
+                        <td>Would you support or oppose granting legal status to all illegal immigrants who have held jobs and paid taxes for at least 3 years, and not been convicted of any felony crimes?<br><code class="small">cces2020_imm.pathwaycitizen</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.94</td>
+                        <td class="text-end">64%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2010_immborderpatrols">
+                        <td>Would you support or oppose increasing the number of border patrols on the US-Mexico border?<br><code class="small">cces2010_immborderpatrols</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.91</td>
+                        <td class="text-end">73%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2018_borderwall">
+                        <td>Do you agree or disagree with the policy of building a wall on the southern US border?<br><code class="small">cces2018_borderwall</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.96</td>
+                        <td class="text-end">49%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study and Nationscape<br>Periods: 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2020_dreamers">
+                        <td>Do you support or oppose providing permanent resident status to children of immigrants who were brought to the United States by their parents (also known as Dreamers), with a pathway to citizenship if they meet the citizenship requirements and commit no crimes?<br><code class="small">cces2020_dreamers</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.95</td>
+                        <td class="text-end">72%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2017–2020, 2021–2024<br><span class="tv-audit-flag">Corrected:</span> second half of the question restored<br><span class="tv-audit-flag">Note:</span> 2017–2020 probably also draws on a differently worded Nationscape item</td>
+                    </tr>
+                    <tr id="q-criminal_immigration">
+                        <td>Do you agree or disagree with charging immigrants who enter the U.S. illegally with a federal crime?<br><code class="small">criminal_immigration</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.92</td>
+                        <td class="text-end">49%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-deportation">
+                        <td>Do you agree or disagree with the policy of deporting all undocumented immigrants?<br><code class="small">deportation</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.90</td>
+                        <td class="text-end">42%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-immigration_separation">
+                        <td>Do you agree or disagree with the policy of separating children from their parents when parents can be prosecuted for illegal entry into the US?<br><code class="small">immigration_separation</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.79</td>
+                        <td class="text-end">22%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-muslimban">
+                        <td>Do you agree or disagree with the policy of banning people from predominantly Muslim countries from entering the United States?<br><code class="small">muslimban</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.82</td>
+                        <td class="text-end">27%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-cces2024_asylum">
+                        <td>Do you support or oppose denying access to asylum for immigrants who cross the US-Mexico border illegally?<br><code class="small">cces2024_asylum</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.95</td>
+                        <td class="text-end">63%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">LGBTQ Rights</th></tr>
+                    <tr id="q-naes2004_stategaymarriage_legal">
+                        <td>Do you favor or oppose allowing gays and lesbians to marry legally?<br><code class="small">naes2004_stategaymarriage</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.80</td>
+                        <td class="text-end">59%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2009–2012, 2013–2016<br><span class="tv-audit-flag">Corrected:</span> 2021–2024 numbers shown under the question actually asked</td>
+                    </tr>
+                    <tr id="q-naes2004_stategaymarriage_recognition">
+                        <td>Do you support or oppose requiring that all federal agencies recognize same-sex marriages and interracial marriages?<br><code class="small">naes2004_stategaymarriage</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.84</td>
+                        <td class="text-end">66%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024<br><span class="tv-audit-flag">Corrected:</span> 2021–2024 numbers shown under the question actually asked<br><span class="tv-audit-flag">Note:</span> attribution to the 2023–2024 recognition question is inferred, not confirmed</td>
+                    </tr>
+                    <tr id="q-cces2006_gaymarriageamendment">
+                        <td>Do you support or oppose a Constitutional Amendment banning gay marriage?<br><code class="small">cces2006_gaymarriageamendment</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.82</td>
+                        <td class="text-end">42%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2009–2012</td>
+                    </tr>
+                    <tr id="q-cces2018_bantransmilitary">
+                        <td>Would you support or oppose banning transgender people from serving in the military?<br><code class="small">cces2018_bantransmilitary</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.90</td>
+                        <td class="text-end">32%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Minimum Wage</th></tr>
+                    <tr id="q-minimumwage_15dollars_general">
+                        <td>Do you agree or disagree with raising the minimum wage to $15 per hour?<br><code class="small">minimumwage_15dollars</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.80</td>
+                        <td class="text-end">69%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study and Nationscape<br>Periods: 2017–2020<br><span class="tv-audit-flag">Corrected:</span> the word 'federal' removed; 2021–2024 numbers shown under the question actually asked</td>
+                    </tr>
+                    <tr id="q-minimumwage_15dollars_contractors">
+                        <td>Do you support or oppose increasing the minimum wage paid to federal contractors to $15 an hour?<br><code class="small">minimumwage_15dollars</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.92</td>
+                        <td class="text-end">70%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024<br><span class="tv-audit-flag">Corrected:</span> the word 'federal' removed; 2021–2024 numbers shown under the question actually asked<br><span class="tv-audit-flag">Note:</span> attribution to the federal-contractor question is inferred, not confirmed</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Reproductive Rights</th></tr>
+                    <tr id="q-cces2014_abortionalwaysallow">
+                        <td>Do you support or oppose always allowing a woman the right to obtain an abortion as a matter of choice?<br><code class="small">cces2014_abortionalwaysallow</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.95</td>
+                        <td class="text-end">61%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2016_abortionalwaysillegal">
+                        <td>Do you support or oppose making abortions illegal in all circumstances?<br><code class="small">cces2016_abortionalwaysillegal</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.54</td>
+                        <td class="text-end">16%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2014_abortionlateterm">
+                        <td>Do you support or oppose prohibiting abortions after the 20th week of pregnancy?<br><code class="small">cces2014_abortionlateterm</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.94</td>
+                        <td class="text-end">54%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2013–2016, 2017–2020, 2021–2024</td>
+                    </tr>
+                    <tr id="q-abortion_conditions">
+                        <td>Do you support or oppose allowing abortion in cases other than rape, incest, or when the woman's life is in danger?<br><code class="small">abortion_conditions</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.84</td>
+                        <td class="text-end">66%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2009–2012, 2017–2020</td>
+                    </tr>
+                    <tr id="q-w_abortion_ultrasound">
+                        <td>Do you support or oppose requiring a waiting period and ultrasound before an abortion can be obtained?<br><code class="small">w_abortion_ultrasound</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.82</td>
+                        <td class="text-end">52%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-nationscape_abortion_lateterm">
+                        <td>Do you agree or disagree with permitting late-term abortion?<br><code class="small">nationscape_abortion_lateterm</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.93</td>
+                        <td class="text-end">29%</td>
+                        <td>Agrees, once flipped</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020<br><span class="tv-audit-flag">Corrected:</span> published values are the share who disagree; the site shows 100 minus them</td>
+                    </tr>
+                    <tr id="q-cces2023_contraceptives">
+                        <td>Do you support or oppose prohibiting government restrictions on the provision of, and access to, contraceptives?<br><code class="small">cces2023_contraceptives</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.57</td>
+                        <td class="text-end">70%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2022_protectabortion">
+                        <td>Do you support or oppose prohibiting government restrictions on the provision of, and access to, abortion services?<br><code class="small">cces2022_protectabortion</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.92</td>
+                        <td class="text-end">63%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Taxes</th></tr>
+                    <tr id="q-raise_taxes_over_250k">
+                        <td>Do you agree or disagree with raising taxes on families making over $250,000?<br><code class="small">raise_taxes_over_250k</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.19</td>
+                        <td class="text-end">58%</td>
+                        <td>No left–right pattern to test; coding settled from the survey and party positions</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020<br><span class="tv-audit-flag">Note:</span> weak left–right pattern is real: support also falls with income</td>
+                    </tr>
+                    <tr id="q-raise_taxes_over_600k">
+                        <td>Do you agree or disagree with raising taxes on families making over $600,000?<br><code class="small">raise_taxes_over_600k</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.46</td>
+                        <td class="text-end">75%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr id="q-naes2004_estatetax">
+                        <td>Do you support or oppose eliminating the estate tax?<br><code class="small">naes2004_estatetax</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.90</td>
+                        <td class="text-end">70%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Race</th></tr>
+                    <tr id="q-reparations">
+                        <td>Do you agree or disagree that we should grant reparations payments to the descendants of slaves?<br><code class="small">reparations</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.65</td>
+                        <td class="text-end">34%</td>
+                        <td>Agrees</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Trade</th></tr>
+                    <tr id="q-cces2020_tariffschina">
+                        <td>Do you agree or disagree with imposing trade tariffs on Chinese goods?<br><code class="small">cces2020_tariffschina</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">−0.90</td>
+                        <td class="text-end">61%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study and Nationscape<br>Periods: 2017–2020</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Labor</th></tr>
+                    <tr id="q-right_to_work">
+                        <td>Do you agree or disagree with allowing people to work in unionized workplaces without paying union dues?<br><code class="small">right_to_work</code></td>
+                        <td>conservative</td>
+                        <td class="text-end">+0.01</td>
+                        <td class="text-end">58%</td>
+                        <td>No left–right pattern to test; coding settled from the survey and party positions</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020<br><span class="tv-audit-flag">Corrected:</span> coding changed from liberal to conservative</td>
+                    </tr>
+                    <tr id="q-guaranteed_jobs">
+                        <td>Do you agree or disagree with the policy of guaranteeing jobs for all Americans?<br><code class="small">guaranteed_jobs</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.16</td>
+                        <td class="text-end">74%</td>
+                        <td>No left–right pattern to test; coding settled from the survey and party positions</td>
+                        <td class="small">UCLA/Nationscape<br>Periods: 2017–2020<br><span class="tv-audit-flag">Note:</span> weak left–right pattern is real</td>
+                    </tr>
+                    <tr class="table-light"><th scope="colgroup" colspan="6">Housing</th></tr>
+                    <tr id="q-cces2023_relaxzoning">
+                        <td>Do you support or oppose relaxing local zoning laws in your state to allow for construction of more apartments and condos?<br><code class="small">cces2023_relaxzoning</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.40</td>
+                        <td class="text-end">49%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024</td>
+                    </tr>
+                    <tr id="q-cces2023_affordablehousing">
+                        <td>Do you support or oppose expanding federal tax incentives to encourage developers to build homes for people who make less than half of the average income in your area?<br><code class="small">cces2023_affordablehousing</code></td>
+                        <td>liberal</td>
+                        <td class="text-end">+0.77</td>
+                        <td class="text-end">72%</td>
+                        <td>Agrees</td>
+                        <td class="small">Cooperative Election Study<br>Periods: 2021–2024</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+            <h2>Questions in the data files but not on the map</h2>
+            <ul>
+                <li><code>cces2006_affirmativeaction</code>: A question on affirmative action has estimates for 2013–2016 in the per-state tables but is not in the map data or in the original site's question list, so it cannot be mapped. It is not shown here either.</li>
+                <li><code>cces2023_forgivestudentloans</code>: Forgiving up to $20,000 of student loan debt per person (supporting is the liberal position). Listed but switched off on the original site; no estimates are published.</li>
+                <li><code>cces2024_bantransminors</code>: Preventing gender transition surgery for minors (supporting is the conservative position). Listed but switched off on the original site; no estimates are published.</li>
+                <li><code>cces2024_transparentconsent</code>: Requiring parental consent before teachers use a different name or pronoun for a child (supporting is the conservative position). Listed but switched off; no estimates are published.</li>
+                <li><code>cces2024_banmailabortiondrugs</code>: Prohibiting abortion-inducing drugs by mail (supporting is the conservative position). Listed but switched off; no estimates are published.</li>
+                <li><code>cces2024_banabortiontravel</code>: Prohibiting travel to another state for an abortion (supporting is the conservative position). Listed but switched off; no estimates are published.</li>
+            </ul>
+
+        </div></section>
+    </main>
+
+    <footer class="mt-auto">
+        <div class="container py-3">
+            <p class="mb-0 small">Opinion Map is an independent, unofficial redesign of <a href="https://trueviews.org/">trueviews.org</a> and is not affiliated with the TrueViews team. The opinion estimates are their work, at Harvard and Georgetown; data last updated 2026-03-18. <a href="../audit/">Question audit</a> · <a href="../about/#this-version">About this redesign</a></p>
+        </div>
+    </footer>
+
+    <div class="modal" id="select-a-state-modal" tabindex="-1" aria-labelledby="select-a-state-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="select-a-state-modal-title">Select a State</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+            <div class="row">
+                <div class="col-12 col-md-4">
+                    <a href="../alabama/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-01"></use></svg></span>Alabama</a>
+                    <a href="../alaska/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-02"></use></svg></span>Alaska</a>
+                    <a href="../arizona/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-04"></use></svg></span>Arizona</a>
+                    <a href="../arkansas/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-05"></use></svg></span>Arkansas</a>
+                    <a href="../california/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-06"></use></svg></span>California</a>
+                    <a href="../colorado/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-08"></use></svg></span>Colorado</a>
+                    <a href="../connecticut/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-09"></use></svg></span>Connecticut</a>
+                    <a href="../delaware/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-10"></use></svg></span>Delaware</a>
+                    <a href="../dc/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-11"></use></svg></span>District of Columbia</a>
+                    <a href="../florida/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-12"></use></svg></span>Florida</a>
+                    <a href="../georgia/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-13"></use></svg></span>Georgia</a>
+                    <a href="../hawaii/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-15"></use></svg></span>Hawaii</a>
+                    <a href="../idaho/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-16"></use></svg></span>Idaho</a>
+                    <a href="../illinois/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-17"></use></svg></span>Illinois</a>
+                    <a href="../indiana/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-18"></use></svg></span>Indiana</a>
+                    <a href="../iowa/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-19"></use></svg></span>Iowa</a>
+                    <a href="../kansas/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-20"></use></svg></span>Kansas</a>
+                </div>
+                <div class="col-12 col-md-4">
+                    <a href="../kentucky/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-21"></use></svg></span>Kentucky</a>
+                    <a href="../louisiana/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-22"></use></svg></span>Louisiana</a>
+                    <a href="../maine/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-23"></use></svg></span>Maine</a>
+                    <a href="../maryland/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-24"></use></svg></span>Maryland</a>
+                    <a href="../massachusetts/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-25"></use></svg></span>Massachusetts</a>
+                    <a href="../michigan/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-26"></use></svg></span>Michigan</a>
+                    <a href="../minnesota/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-27"></use></svg></span>Minnesota</a>
+                    <a href="../mississippi/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-28"></use></svg></span>Mississippi</a>
+                    <a href="../missouri/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-29"></use></svg></span>Missouri</a>
+                    <a href="../montana/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-30"></use></svg></span>Montana</a>
+                    <a href="../nebraska/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-31"></use></svg></span>Nebraska</a>
+                    <a href="../nevada/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-32"></use></svg></span>Nevada</a>
+                    <a href="../new-hampshire/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-33"></use></svg></span>New Hampshire</a>
+                    <a href="../new-jersey/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-34"></use></svg></span>New Jersey</a>
+                    <a href="../new-mexico/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-35"></use></svg></span>New Mexico</a>
+                    <a href="../new-york/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-36"></use></svg></span>New York</a>
+                    <a href="../north-carolina/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-37"></use></svg></span>North Carolina</a>
+                </div>
+                <div class="col-12 col-md-4">
+                    <a href="../north-dakota/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-38"></use></svg></span>North Dakota</a>
+                    <a href="../ohio/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-39"></use></svg></span>Ohio</a>
+                    <a href="../oklahoma/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-40"></use></svg></span>Oklahoma</a>
+                    <a href="../oregon/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-41"></use></svg></span>Oregon</a>
+                    <a href="../pennsylvania/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-42"></use></svg></span>Pennsylvania</a>
+                    <a href="../rhode-island/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-44"></use></svg></span>Rhode Island</a>
+                    <a href="../south-carolina/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-45"></use></svg></span>South Carolina</a>
+                    <a href="../south-dakota/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-46"></use></svg></span>South Dakota</a>
+                    <a href="../tennessee/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-47"></use></svg></span>Tennessee</a>
+                    <a href="../texas/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-48"></use></svg></span>Texas</a>
+                    <a href="../utah/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-49"></use></svg></span>Utah</a>
+                    <a href="../vermont/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-50"></use></svg></span>Vermont</a>
+                    <a href="../virginia/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-51"></use></svg></span>Virginia</a>
+                    <a href="../washington/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-53"></use></svg></span>Washington</a>
+                    <a href="../west-virginia/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-54"></use></svg></span>West Virginia</a>
+                    <a href="../wisconsin/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-55"></use></svg></span>Wisconsin</a>
+                    <a href="../wyoming/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-56"></use></svg></span>Wyoming</a>
+                </div>
+            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script type="module" src="../assets/js/page.js"></script>
+</body>
+</html>

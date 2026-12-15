@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pennsylvania | Opinion Map</title>
+    <meta name="description" content="Estimated public opinion in Pennsylvania on policy questions, by county, city, ZIP Code and legislative district, with maps, tables and trends.">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://unpkg.com/@maplibre/maplibre-gl-geocoder@1.5.0/dist/maplibre-gl-geocoder.css" integrity="sha384-s+vt/AOd+LRKeGJ3p8MGEqGKbC+8zV1GtGNb40xOyiItP6h/9Oa+0+z/E3n5Cla5" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="d-flex flex-column h-100" data-state-fips="42">
+    <header>
+        <a class="visually-hidden-focusable fw-bold" href="#main">Skip to main content</a>
+        <nav class="navbar navbar-expand-lg" aria-label="Main">
+            <div class="container">
+                <a class="navbar-brand" href="../">
+                    <span class="tv-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="tv-brand-text"><span class="tv-brand-name">Opinion Map</span><span class="tv-brand-edition">Unofficial redesign<span class="tv-edition-source"> · TrueViews data</span></span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item pe-2"><button class="nav-link btn btn-secondary" type="button" data-bs-toggle="modal" data-bs-target="#select-a-state-modal">Select a State</button></li>
+                        <li class="nav-item pe-2"><a class="nav-link" href="../neutrality/">Neutrality Policy</a></li>
+                        <li class="nav-item pe-2"><a class="nav-link" href="../methodology/">Methodology</a></li>
+                        <li class="nav-item pe-2"><a class="nav-link" href="../about/">About</a></li>
+                        <li class="nav-item pe-0"><a class="nav-link" href="https://trueviews.org/" rel="noopener">Original site <svg class="tv-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1H7"/></svg></a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="tv-unofficial mb-5" role="note">
+            <div class="container">An independent, unofficial redesign of <a href="https://trueviews.org/">TrueViews</a>, using the opinion estimates TrueViews publishes. It is not run, reviewed or endorsed by the TrueViews team. <a href="../about/#this-version">About this redesign</a></div>
+        </div>
+    </header>
+
+    <main id="main" class="flex-shrink-0">
+        <section class="container mb-3">
+            <div class="row">
+                <div class="col-12">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="../">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Pennsylvania</li>
+                        </ol>
+                    </nav>
+                    <h1>Pennsylvania</h1>
+                    <p class="text-big">Estimates of public opinion in Pennsylvania by issue, geographic level and time period. Choose all three and the map redraws; the table under the map gives the same numbers for every area.</p>
+                </div>
+            </div>
+        </section>
+        <section class="container">
+            <div class="row g-0">
+                <div class="col-12 col-md-4 col-xl-3"></div>
+                <div class="col-12 col-md-8 col-xl-9">
+                <fieldset id="geotype">
+                    <legend class="visually-hidden">Geographic level</legend>
+                    <input type="radio" class="btn-check" name="geotype" value="zcta" id="geotype-zcta" autocomplete="off" checked>
+                    <label class="btn btn-secondary mb-1 me-1" for="geotype-zcta">ZIP Code</label>
+                    <input type="radio" class="btn-check" name="geotype" value="place" id="geotype-place" autocomplete="off">
+                    <label class="btn btn-secondary mb-1 me-1" for="geotype-place">City/Town</label>
+                    <input type="radio" class="btn-check" name="geotype" value="cousub" id="geotype-cousub" autocomplete="off">
+                    <label class="btn btn-secondary mb-1 me-1" for="geotype-cousub">County Subdivision</label>
+                    <input type="radio" class="btn-check" name="geotype" value="county" id="geotype-county" autocomplete="off">
+                    <label class="btn btn-secondary mb-1 me-1" for="geotype-county">County</label>
+                    <input type="radio" class="btn-check" name="geotype" value="unsd" id="geotype-unsd" autocomplete="off">
+                    <label class="btn btn-secondary mb-1 me-1" for="geotype-unsd">School District</label>
+                    <input type="radio" class="btn-check" name="geotype" value="sldl" id="geotype-sldl" autocomplete="off">
+                    <label class="btn btn-secondary mb-1 me-1" for="geotype-sldl">State Lower House</label>
+                    <input type="radio" class="btn-check" name="geotype" value="sldu" id="geotype-sldu" autocomplete="off">
+                    <label class="btn btn-secondary mb-1 me-1" for="geotype-sldu">State Upper House</label>
+                    <input type="radio" class="btn-check" name="geotype" value="cd" id="geotype-cd" autocomplete="off">
+                    <label class="btn btn-secondary mb-1 me-1" for="geotype-cd">Congress</label>
+                </fieldset>
+                    <div class="tv-period my-4">
+                        <label for="year" class="visually-hidden">Time period</label>
+                        <div class="tv-period-slider">
+                            <input type="range" name="year" id="year" min="2012" max="2024" step="4" value="2024" list="year-stops" aria-describedby="year-readout">
+                            <datalist id="year-stops"><option value="2012"></option><option value="2016"></option><option value="2020"></option><option value="2024"></option></datalist>
+                            <div class="tv-period-stops" aria-hidden="true"><button type="button" class="tv-period-stop" data-year="2012" tabindex="-1">2009–2012</button><button type="button" class="tv-period-stop" data-year="2016" tabindex="-1">2013–2016</button><button type="button" class="tv-period-stop" data-year="2020" tabindex="-1">2017–2020</button><button type="button" class="tv-period-stop" data-year="2024" tabindex="-1">2021–2024</button></div>
+                        </div>
+                        <p class="text-center mt-2 mb-0" id="year-readout" role="status"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-0">
+                <div class="col-12 col-md-4 col-xl-3">
+                    <div id="questions"></div>
+                </div>
+                <div class="col-12 col-md-8 col-xl-9">
+                    <div id="map" role="region" aria-label="Map of opinion estimates in Pennsylvania. The table below has the same numbers."></div>
+                    <div id="map-legend"></div>
+                </div>
+            </div>
+        </section>
+        <section class="container mb-5">
+            <div class="row">
+                <div class="col-12">
+                    <h2>Table of Opinion Estimates</h2>
+                    <p>Estimates and margins of error for the selected question, for every area at the selected level and every period with data. Select a column heading to sort. The map button zooms to an area; the chart button shows all of that area's estimates over time.</p>
+                    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+                        <p class="mb-0 fw-bold" id="arealisting-count" role="status">Loading…</p>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="arealisting-filtertomap-toggle">
+                            <label class="form-check-label" for="arealisting-filtertomap-toggle">Filter table to map view</label>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped table-hover" id="arealisting">
+                            <caption class="visually-hidden" id="arealisting-caption">Opinion estimates</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="text-start" aria-sort="ascending"><button type="button" class="tv-sort" data-sort="name">Location</button></th>
+                                    <th scope="col" class="text-end" aria-sort="none"><button type="button" class="tv-sort" data-sort="2012"><span class="tv-sort-answer">Support</span><br>2009–2012</button></th>
+                                    <th scope="col" class="text-end" aria-sort="none"><button type="button" class="tv-sort" data-sort="2016"><span class="tv-sort-answer">Support</span><br>2013–2016</button></th>
+                                    <th scope="col" class="text-end" aria-sort="none"><button type="button" class="tv-sort" data-sort="2020"><span class="tv-sort-answer">Support</span><br>2017–2020</button></th>
+                                    <th scope="col" class="text-end" aria-sort="none"><button type="button" class="tv-sort" data-sort="2024"><span class="tv-sort-answer">Support</span><br>2021–2024</button></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-auto">
+        <div class="container py-3">
+            <p class="mb-0 small">Opinion Map is an independent, unofficial redesign of <a href="https://trueviews.org/">trueviews.org</a> and is not affiliated with the TrueViews team. The opinion estimates are their work, at Harvard and Georgetown; data last updated 2026-03-18. <a href="../audit/">Question audit</a> · <a href="../about/#this-version">About this redesign</a></p>
+        </div>
+    </footer>
+
+    <div class="modal" id="select-a-state-modal" tabindex="-1" aria-labelledby="select-a-state-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="select-a-state-modal-title">Select a State</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+            <div class="row">
+                <div class="col-12 col-md-4">
+                    <a href="../alabama/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-01"></use></svg></span>Alabama</a>
+                    <a href="../alaska/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-02"></use></svg></span>Alaska</a>
+                    <a href="../arizona/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-04"></use></svg></span>Arizona</a>
+                    <a href="../arkansas/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-05"></use></svg></span>Arkansas</a>
+                    <a href="../california/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-06"></use></svg></span>California</a>
+                    <a href="../colorado/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-08"></use></svg></span>Colorado</a>
+                    <a href="../connecticut/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-09"></use></svg></span>Connecticut</a>
+                    <a href="../delaware/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-10"></use></svg></span>Delaware</a>
+                    <a href="../dc/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-11"></use></svg></span>District of Columbia</a>
+                    <a href="../florida/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-12"></use></svg></span>Florida</a>
+                    <a href="../georgia/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-13"></use></svg></span>Georgia</a>
+                    <a href="../hawaii/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-15"></use></svg></span>Hawaii</a>
+                    <a href="../idaho/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-16"></use></svg></span>Idaho</a>
+                    <a href="../illinois/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-17"></use></svg></span>Illinois</a>
+                    <a href="../indiana/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-18"></use></svg></span>Indiana</a>
+                    <a href="../iowa/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-19"></use></svg></span>Iowa</a>
+                    <a href="../kansas/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-20"></use></svg></span>Kansas</a>
+                </div>
+                <div class="col-12 col-md-4">
+                    <a href="../kentucky/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-21"></use></svg></span>Kentucky</a>
+                    <a href="../louisiana/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-22"></use></svg></span>Louisiana</a>
+                    <a href="../maine/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-23"></use></svg></span>Maine</a>
+                    <a href="../maryland/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-24"></use></svg></span>Maryland</a>
+                    <a href="../massachusetts/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-25"></use></svg></span>Massachusetts</a>
+                    <a href="../michigan/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-26"></use></svg></span>Michigan</a>
+                    <a href="../minnesota/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-27"></use></svg></span>Minnesota</a>
+                    <a href="../mississippi/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-28"></use></svg></span>Mississippi</a>
+                    <a href="../missouri/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-29"></use></svg></span>Missouri</a>
+                    <a href="../montana/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-30"></use></svg></span>Montana</a>
+                    <a href="../nebraska/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-31"></use></svg></span>Nebraska</a>
+                    <a href="../nevada/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-32"></use></svg></span>Nevada</a>
+                    <a href="../new-hampshire/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-33"></use></svg></span>New Hampshire</a>
+                    <a href="../new-jersey/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-34"></use></svg></span>New Jersey</a>
+                    <a href="../new-mexico/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-35"></use></svg></span>New Mexico</a>
+                    <a href="../new-york/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-36"></use></svg></span>New York</a>
+                    <a href="../north-carolina/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-37"></use></svg></span>North Carolina</a>
+                </div>
+                <div class="col-12 col-md-4">
+                    <a href="../north-dakota/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-38"></use></svg></span>North Dakota</a>
+                    <a href="../ohio/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-39"></use></svg></span>Ohio</a>
+                    <a href="../oklahoma/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-40"></use></svg></span>Oklahoma</a>
+                    <a href="../oregon/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-41"></use></svg></span>Oregon</a>
+                    <a href="../pennsylvania/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-42"></use></svg></span>Pennsylvania</a>
+                    <a href="../rhode-island/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-44"></use></svg></span>Rhode Island</a>
+                    <a href="../south-carolina/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-45"></use></svg></span>South Carolina</a>
+                    <a href="../south-dakota/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-46"></use></svg></span>South Dakota</a>
+                    <a href="../tennessee/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-47"></use></svg></span>Tennessee</a>
+                    <a href="../texas/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-48"></use></svg></span>Texas</a>
+                    <a href="../utah/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-49"></use></svg></span>Utah</a>
+                    <a href="../vermont/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-50"></use></svg></span>Vermont</a>
+                    <a href="../virginia/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-51"></use></svg></span>Virginia</a>
+                    <a href="../washington/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-53"></use></svg></span>Washington</a>
+                    <a href="../west-virginia/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-54"></use></svg></span>West Virginia</a>
+                    <a href="../wisconsin/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-55"></use></svg></span>Wisconsin</a>
+                    <a href="../wyoming/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-56"></use></svg></span>Wyoming</a>
+                </div>
+            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="area-details-modal" tabindex="-1" aria-labelledby="area-details-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="area-details-modal-title">Area details</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="area-details-body"></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/pmtiles@3.2.0/dist/pmtiles.js" integrity="sha384-QfbOCebHNw8pQiPAOd2IFee2v2A5VYZxBk0+JGZ5H+3mfzVIp6zsQNkTsfGJot93" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-geocoder@1.5.0/dist/maplibre-gl-geocoder.min.js" integrity="sha384-ysDnB7WKDVSK0I2y0qbHM9jN4ywJIRwkgGFFeGpW653mIQzPYMttIR5vXvlWdNp0" crossorigin="anonymous"></script>
+    <script type="module" src="../assets/js/state.js"></script>
+</body>
+</html>

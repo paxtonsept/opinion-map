@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Methodology | Opinion Map</title>
+    <meta name="description" content="How the opinion estimates are produced and how to read the map.">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="d-flex flex-column h-100">
+    <header>
+        <a class="visually-hidden-focusable fw-bold" href="#main">Skip to main content</a>
+        <nav class="navbar navbar-expand-lg" aria-label="Main">
+            <div class="container">
+                <a class="navbar-brand" href="../">
+                    <span class="tv-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="tv-brand-text"><span class="tv-brand-name">Opinion Map</span><span class="tv-brand-edition">Unofficial redesign<span class="tv-edition-source"> · TrueViews data</span></span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item pe-2"><button class="nav-link btn btn-secondary" type="button" data-bs-toggle="modal" data-bs-target="#select-a-state-modal">Select a State</button></li>
+                        <li class="nav-item pe-2"><a class="nav-link" href="../neutrality/">Neutrality Policy</a></li>
+                        <li class="nav-item pe-2"><a class="nav-link" href="../methodology/">Methodology</a></li>
+                        <li class="nav-item pe-2"><a class="nav-link" href="../about/">About</a></li>
+                        <li class="nav-item pe-0"><a class="nav-link" href="https://trueviews.org/" rel="noopener">Original site <svg class="tv-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1H7"/></svg></a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="tv-unofficial mb-5" role="note">
+            <div class="container">An independent, unofficial redesign of <a href="https://trueviews.org/">TrueViews</a>, using the opinion estimates TrueViews publishes. It is not run, reviewed or endorsed by the TrueViews team. <a href="../about/#this-version">About this redesign</a></div>
+        </div>
+    </header>
+
+    <main id="main" class="flex-shrink-0">
+        <section class="container mb-5"><div class="tv-prose">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Methodology</li>
+                </ol>
+            </nav>
+            <h1>Methodology</h1>
+            <p>This page summarises how TrueViews makes its estimates and explains how to read the map. The full account, with its citations, is on <a href="https://trueviews.org/methodology/">the original Methodology page</a>.</p>
+
+            <h2>Where the numbers come from</h2>
+            <p>The estimates rest on eighteen large national surveys taken between 2009 and 2023: fifteen yearly waves of the Cooperative Election Study and three years (2019 to 2021) of the UCLA/Nationscape survey. Together they record the policy views of a little over one million respondents.</p>
+            <table class="table table-sm tv-survey-table">
+                <caption>The surveys behind the estimates, as listed by the research team</caption>
+                <thead><tr><th scope="col">Survey</th><th scope="col">Year</th><th scope="col" class="text-end">Respondents</th></tr></thead>
+                <tbody>
+                        <tr><td>Cooperative Election Study</td><td>2009</td><td class="text-end">13,800</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2010</td><td class="text-end">55,488</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2011</td><td class="text-end">20,150</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2012</td><td class="text-end">54,535</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2013</td><td class="text-end">16,400</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2014</td><td class="text-end">56,200</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2015</td><td class="text-end">14,250</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2016</td><td class="text-end">64,600</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2017</td><td class="text-end">18,200</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2018</td><td class="text-end">60,000</td></tr>
+                        <tr><td>UCLA/Nationscape</td><td>2019</td><td class="text-end">149,474</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2019</td><td class="text-end">18,000</td></tr>
+                        <tr><td>UCLA/Nationscape</td><td>2020</td><td class="text-end">311,647</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2020</td><td class="text-end">61,000</td></tr>
+                        <tr><td>UCLA/Nationscape</td><td>2021</td><td class="text-end">33,373</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2021</td><td class="text-end">25,700</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2022</td><td class="text-end">60,000</td></tr>
+                        <tr><td>Cooperative Election Study</td><td>2023</td><td class="text-end">24,500</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row" colspan="2">Total</th><td class="text-end">1,057,317</td></tr></tfoot>
+            </table>
+            <p>Responses are grouped into four periods that follow presidential terms: 2009–2012, 2013–2016, 2017–2020 and 2021–2024 (the original methodology lists surveys through 2023 for the last period, but the data includes questions first asked in the 2024 Cooperative Election Study, so it appears to cover 2024 as well). A question has an estimate for a period only if it was asked in that period, so many questions appear in one or two periods rather than all four.</p>
+
+            <h2>From surveys to local estimates</h2>
+            <p>No survey interviews enough people in every ZIP Code to report local opinion directly. The estimates come from multilevel regression and poststratification (MRP), a standard two-step approach:</p>
+            <ol>
+                <li><strong>Model.</strong> Each respondent's answer is modelled from who they are (race, gender, education) and where they live. Places are described by their state and county and by local characteristics such as income, population density, education, the share of veterans and the last presidential vote, so that sparse data in one place can borrow strength from similar places.</li>
+                <li><strong>Poststratify.</strong> The model predicts opinion for every demographic group in every ZIP Code Tabulation Area, and those predictions are averaged in proportion to how many people of each group actually live there, using Census data.</li>
+            </ol>
+            <p>ZIP-level estimates are then combined into cities and towns, county subdivisions, counties, states, school districts, state legislative districts and congressional districts, using the Missouri Census Data Center's geographic correspondence tables.</p>
+            <p>Every estimate comes with a margin of error (the "±" figure, a 95% range). The state pages show the published margin; the national map and its state table work it out from the published standard error, so there it is approximate and marked "about". Small and thinly populated areas have wider margins. Where an area has little or no population there is no estimate.</p>
+            <p>The percentages are shares of the people who gave an answer. Respondents who said they were not sure are left out, and on some questions that is a fifth to a third of everyone asked.</p>
+
+            <h2 id="reading-the-map">How to read the map</h2>
+            <p>Each area's colour shows which answer most of those who answered gave, and by how much.</p>
+            <ul>
+                <li><span class="tv-swatch-inline" style="background:#8468b9"></span> <strong>Purple</strong> means most of those who answered take the <em>liberal</em> position on that question; <span class="tv-swatch-inline" style="background:#b16427"></span> <strong>orange</strong> means most take the <em>conservative</em> position. Depending on the question, the liberal position may be to support the policy or to oppose it; the legend always says which.</li>
+                <li>There are four steps on each side: a majority of 55–64%, 65–74%, 75–84%, and 85% or more. Darker means a larger majority.</li>
+                <li><span class="tv-swatch-inline" style="background:#e3e3e3"></span> <strong>Gray</strong> means opinion is closely divided: neither answer has 55% or more (46–54% support).</li>
+                <li>A gray hatch means there is no estimate for that area and period. No-data areas are always hatched, never drawn as dots.</li>
+            </ul>
+            <p>The numbers along the legend are the support percentages at the edges between colours, the same figures the tooltips, tables and charts show.</p>
+            <p>The tables use the same colours: each estimate's cell is filled with its class colour, so patterns down a column stand out as they do on the map.</p>
+            <p>The scale is the same for every question and every map, so colours can be compared from one question to the next. The two sides are matched step for step in lightness so that neither looks heavier, and the colours remain distinguishable for people with the common forms of colour-blindness.</p>
+            <h3>Dots for sparsely populated areas</h3>
+            <p>On a map, an area's size shows its land, not its people. To keep large, thinly settled areas from dominating, an area is drawn as a single dot, in the same colours, instead of being filled in, when all three of these hold:</p>
+            <ul>
+                <li>it is sparsely populated: no more than a quarter of the average density of the region shown. On the national map that is about 9 people per square kilometre (at the county level, such counties cover three-fifths of the land and hold under 4% of the people). On a state page the cut-off is a quarter of the state's own average, if that is lower;</li>
+                <li>it is at least as large on the screen as its dot, so the dot really takes up less room; and</li>
+                <li>the map is zoomed out. Zoomed in to the scale of a region, every area is filled.</li>
+            </ul>
+            <p>Dots are not sized by population; each stands for one area, placed at a point inside it near its visual centre. Point at a dot to see its area outlined and its estimate. The switch under the map fills every area in instead.</p>
+            <h3>Place names</h3>
+            <p>The map draws no roads, so place names are what you find your way by. Zoomed out, it names the larger cities. From about the scale of a metropolitan area it names the cities, towns, villages and census-designated places of the TrueViews data itself, larger places first where names would overlap, and further in it adds neighbourhood names.</p>
+
+            <h2>Checks on the questions</h2>
+            <p>The direction of the colours depends on knowing, for each question, which answer is the liberal one, and on the published numbers measuring the answer the question text describes. Both were checked for every question against the original surveys and against the data. Six problems were found and corrected (they touch eight entries in the question list, because two questions are now each shown as two entries); the <a href="../audit/">question audit</a> lists them with the evidence, and gives the result for every question.</p>
+
+            <h2>Sources</h2>
+            <p>The research team's methodology cites, among others: for the surveys, Vavreck and Rivers (2008), Ansolabehere and Rivers (2013) and Tausanovitch et al. (2019); for the method, Park, Gelman and Bafumi (2004), Lax and Phillips (2009), Warshaw and Rodden (2012) and Tausanovitch and Warshaw (2013), with survey weights handled as in Gelman et al. (2024); for past presidential results, Ansolabehere and Rodden (2012), Chen and Stephanopoulos (2020) and the Voting and Election Science Team (2018, 2020); and for Census figures, IPUMS NHGIS (Manson et al., 2021). <a href="https://trueviews.org/methodology/">The original Methodology page</a> cites them in context, by author and year.</p>
+
+            <h2>Getting the data</h2>
+            <p>The research team is preparing a paper that describes the method in more detail and expects to release the underlying data with it. For earlier access, contact Christopher Warshaw at Georgetown University; his address is on <a href="https://trueviews.org/methodology/">the original Methodology page</a>.</p>
+
+        </div></section>
+    </main>
+
+    <footer class="mt-auto">
+        <div class="container py-3">
+            <p class="mb-0 small">Opinion Map is an independent, unofficial redesign of <a href="https://trueviews.org/">trueviews.org</a> and is not affiliated with the TrueViews team. The opinion estimates are their work, at Harvard and Georgetown; data last updated 2026-03-18. <a href="../audit/">Question audit</a> · <a href="../about/#this-version">About this redesign</a></p>
+        </div>
+    </footer>
+
+    <div class="modal" id="select-a-state-modal" tabindex="-1" aria-labelledby="select-a-state-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="select-a-state-modal-title">Select a State</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+            <div class="row">
+                <div class="col-12 col-md-4">
+                    <a href="../alabama/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-01"></use></svg></span>Alabama</a>
+                    <a href="../alaska/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-02"></use></svg></span>Alaska</a>
+                    <a href="../arizona/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-04"></use></svg></span>Arizona</a>
+                    <a href="../arkansas/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-05"></use></svg></span>Arkansas</a>
+                    <a href="../california/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-06"></use></svg></span>California</a>
+                    <a href="../colorado/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-08"></use></svg></span>Colorado</a>
+                    <a href="../connecticut/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-09"></use></svg></span>Connecticut</a>
+                    <a href="../delaware/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-10"></use></svg></span>Delaware</a>
+                    <a href="../dc/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-11"></use></svg></span>District of Columbia</a>
+                    <a href="../florida/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-12"></use></svg></span>Florida</a>
+                    <a href="../georgia/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-13"></use></svg></span>Georgia</a>
+                    <a href="../hawaii/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-15"></use></svg></span>Hawaii</a>
+                    <a href="../idaho/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-16"></use></svg></span>Idaho</a>
+                    <a href="../illinois/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-17"></use></svg></span>Illinois</a>
+                    <a href="../indiana/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-18"></use></svg></span>Indiana</a>
+                    <a href="../iowa/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-19"></use></svg></span>Iowa</a>
+                    <a href="../kansas/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-20"></use></svg></span>Kansas</a>
+                </div>
+                <div class="col-12 col-md-4">
+                    <a href="../kentucky/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-21"></use></svg></span>Kentucky</a>
+                    <a href="../louisiana/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-22"></use></svg></span>Louisiana</a>
+                    <a href="../maine/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-23"></use></svg></span>Maine</a>
+                    <a href="../maryland/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-24"></use></svg></span>Maryland</a>
+                    <a href="../massachusetts/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-25"></use></svg></span>Massachusetts</a>
+                    <a href="../michigan/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-26"></use></svg></span>Michigan</a>
+                    <a href="../minnesota/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-27"></use></svg></span>Minnesota</a>
+                    <a href="../mississippi/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-28"></use></svg></span>Mississippi</a>
+                    <a href="../missouri/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-29"></use></svg></span>Missouri</a>
+                    <a href="../montana/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-30"></use></svg></span>Montana</a>
+                    <a href="../nebraska/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-31"></use></svg></span>Nebraska</a>
+                    <a href="../nevada/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-32"></use></svg></span>Nevada</a>
+                    <a href="../new-hampshire/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-33"></use></svg></span>New Hampshire</a>
+                    <a href="../new-jersey/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-34"></use></svg></span>New Jersey</a>
+                    <a href="../new-mexico/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-35"></use></svg></span>New Mexico</a>
+                    <a href="../new-york/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-36"></use></svg></span>New York</a>
+                    <a href="../north-carolina/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-37"></use></svg></span>North Carolina</a>
+                </div>
+                <div class="col-12 col-md-4">
+                    <a href="../north-dakota/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-38"></use></svg></span>North Dakota</a>
+                    <a href="../ohio/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-39"></use></svg></span>Ohio</a>
+                    <a href="../oklahoma/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-40"></use></svg></span>Oklahoma</a>
+                    <a href="../oregon/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-41"></use></svg></span>Oregon</a>
+                    <a href="../pennsylvania/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-42"></use></svg></span>Pennsylvania</a>
+                    <a href="../rhode-island/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-44"></use></svg></span>Rhode Island</a>
+                    <a href="../south-carolina/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-45"></use></svg></span>South Carolina</a>
+                    <a href="../south-dakota/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-46"></use></svg></span>South Dakota</a>
+                    <a href="../tennessee/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-47"></use></svg></span>Tennessee</a>
+                    <a href="../texas/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-48"></use></svg></span>Texas</a>
+                    <a href="../utah/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-49"></use></svg></span>Utah</a>
+                    <a href="../vermont/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-50"></use></svg></span>Vermont</a>
+                    <a href="../virginia/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-51"></use></svg></span>Virginia</a>
+                    <a href="../washington/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-53"></use></svg></span>Washington</a>
+                    <a href="../west-virginia/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-54"></use></svg></span>West Virginia</a>
+                    <a href="../wisconsin/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-55"></use></svg></span>Wisconsin</a>
+                    <a href="../wyoming/" class="state-menu-link"><span class="tv-state-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="../assets/img/states.svg#state-56"></use></svg></span>Wyoming</a>
+                </div>
+            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script type="module" src="../assets/js/page.js"></script>
+</body>
+</html>
